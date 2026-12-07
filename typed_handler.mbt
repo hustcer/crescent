@@ -19,7 +19,7 @@ fn wrap_error_handler(handler : async (Event) -> &Responder) -> HttpHandler {
       @json.ParseError::_ as err =>
         HttpResponse::error(BadRequest, err.to_string())
       // UTF-8 decode failures — the client sent a body that isn't valid UTF-8
-      @utf8.Malformed(_) => HttpResponse::error(BadRequest, "invalid UTF-8")
+      @utf8.Malformed::_ => HttpResponse::error(BadRequest, "invalid UTF-8")
       // Unknown errors: 500 — log the real error, return a generic message
       err => {
         println("[crescent] unhandled error: \{err}")
